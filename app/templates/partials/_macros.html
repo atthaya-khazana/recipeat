@@ -1,8 +1,9 @@
 {# Photo when one exists (falls back to the named placeholder if it fails to load); named placeholder otherwise.
    short=true → the placeholder shows initials because the full name is already printed under it. #}
 {% macro media(src, label, cls='', short=false) -%}
-  {% if src %}<img class="media-img {{ cls }}" src="{{ src }}" alt="{{ label }}"{% if credit_for(src) %} title="{{ credit_for(src) }}"{% endif %} loading="lazy" decoding="async" referrerpolicy="no-referrer"{% if short %} data-short="{{ initials(label) }}"{% endif %} onerror="phFallback(this)">
-  {%- else %}<div class="ph {{ cls }}" role="img" aria-label="{{ label }}"><span>{{ initials(label) if short else label }}</span></div>{% endif %}
+  <div class="ph {{ cls }}" role="img" aria-label="{{ label }}">
+    <span>{{ initials(label) if short else label }}</span>
+  </div>
 {%- endmacro %}
 
 {% macro flashes() -%}
@@ -72,15 +73,12 @@
 {%- endmacro %}
 
 {% macro step_media(s, r, label) -%}
-  {% set yt = youtube_embed(s.media_url) or (youtube_embed(r.video_url) if s.position == 1 else none) %}
-  {% if yt and 'placeholder' not in yt %}
-    <iframe src="{{ yt }}" title="Video {{ label }}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-  {% elif s.media_url and not youtube_embed(s.media_url) %}
-    <img src="{{ s.media_url }}" alt="{{ label }}" onerror="phFallback(this)">
-  {% elif r.image_url and s.position == 1 %}
-    <img class="media-img" src="{{ r.image_url }}" alt="{{ r.title }}" referrerpolicy="no-referrer" onerror="phFallback(this)">
+  {% if s.media_url and youtube_embed(s.media_url) and 'placeholder' not in youtube_embed(s.media_url) %}
+    <iframe src="{{ youtube_embed(s.media_url) }}" title="Video {{ label }}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
   {% else %}
-    <div class="ph ph--lg" role="img" aria-label="Video/Foto {{ label }}"><span>Video/Foto<br>{{ label }}</span></div>
+    <div class="ph ph--lg" role="img" aria-label="Media {{ label }}">
+      <span>Media tidak tersedia</span>
+    </div>
   {% endif %}
 {%- endmacro %}
 

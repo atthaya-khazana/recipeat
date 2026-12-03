@@ -71,9 +71,6 @@ Open http://localhost:5000. The database only contains dummy data.
 
 Tests: `docker compose exec db createdb -U postgres recipeat_test`, then `pytest`.
 
-## Deploy
-Push to GitHub, import the repo in Vercel and set `DATABASE_URL` (Neon, pooled), `REDIS_URL` (Upstash, `rediss://`) and `SECRET_KEY`. Tables and dummy data are created on the first request (`app/bootstrap.py`). Set `SEED_DUMMY_DATA=0` to skip the dummy data. Static files are linked with a version (`style.css?v=…`). Versioned files are cached for a year, others are always revalidated (`vercel.json`), so a new deploy shows up immediately.
-
 ## Project structure
 ```
 wsgi.py                     entry point for Vercel, Gunicorn and the flask CLI
@@ -114,43 +111,3 @@ tests/                      pytest tests against PostgreSQL + Redis
 .github/workflows/ci.yml    runs the tests on every push
 ```
 
-## Credits
-Font: Font: Figtree (Google Fonts, OFL). Food photos: Wikimedia Commons, listed below and shown when hovering a photo. Libraries: Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-Login, Flask-WTF, Flask-Session, Flask-Limiter, psycopg, redis-py, bcrypt, Gunicorn. Libraries: Flask, Flask-SQLAlchemy, Flask-Migrate, Flask-Login, Flask-WTF, Flask-Session, Flask-Limiter, psycopg, redis-py, bcrypt, Gunicorn.
-
-| Untuk | Berkas Commons | Penulis | Lisensi |
-|---|---|---|---|
-| Resep: Nasi Goreng | [Nasi_Goreng_Udang_Istimewa.JPG](https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Udang_Istimewa.JPG) | Gunawan Kartapranata | Lihat halaman berkas |
-| Resep: Soto Mie | [Soto_Mie_Bogor_1.JPG](https://commons.wikimedia.org/wiki/File:Soto_Mie_Bogor_1.JPG) | Gunawan Kartapranata | Lihat halaman berkas |
-| Resep: Martabak Manis Coklat Keju | [Martabak_manis_Indonesia.jpg](https://commons.wikimedia.org/wiki/File:Martabak_manis_Indonesia.jpg) | Malikpb | CC BY-SA 4.0 |
-| Resep: Klepon | [Klepon_CC_BY_SA_4.0_Suhendro_Winarso.jpg](https://commons.wikimedia.org/wiki/File:Klepon_CC_BY_SA_4.0_Suhendro_Winarso.jpg) | Suhendro Winarso | CC BY-SA 4.0 |
-| Resep: Sayur Asem | [Sayur_asem_vegetable_soup.jpg](https://commons.wikimedia.org/wiki/File:Sayur_asem_vegetable_soup.jpg) | Sakurai Midori | Lihat halaman berkas |
-| Resep: Ayam Goreng Lengkuas | [Ayam_goreng.JPG](https://commons.wikimedia.org/wiki/File:Ayam_goreng.JPG) | Midori | GFDL / CC BY-SA 2.1 JP |
-| Resep: Tempe Orek | [Tempe_Orek.jpg](https://commons.wikimedia.org/wiki/File:Tempe_Orek.jpg) | Indonesiagood | Lihat halaman berkas |
-| Resep: Pisang Goreng | [Goreng_pisang.jpg](https://commons.wikimedia.org/wiki/File:Goreng_pisang.jpg) | ProjectManhattan | Lihat halaman berkas |
-| Resep: Rendang Sapi | [Nasi_Rendang.JPG](https://commons.wikimedia.org/wiki/File:Nasi_Rendang.JPG) | Gunawan Kartapranata | Lihat halaman berkas |
-| Resep: Telur Balado | [Telur_Balado.jpg](https://commons.wikimedia.org/wiki/File:Telur_Balado.jpg) | Gary Stevens (via Flickr) | Lihat halaman berkas |
-| Resep: Sop Ayam | [Sup_Ayam_Kampung.jpg](https://commons.wikimedia.org/wiki/File:Sup_Ayam_Kampung.jpg) | Mdsheth1986 | Lihat halaman berkas |
-| Resep: Perkedel Kentang | [Perkedel_kentang_tanpa_daging.JPG](https://commons.wikimedia.org/wiki/File:Perkedel_kentang_tanpa_daging.JPG) | Midori | Lihat halaman berkas |
-| Resep: Tumis Kangkung | [Tumis_kangkung.JPG](https://commons.wikimedia.org/wiki/File:Tumis_kangkung.JPG) | Midori | GFDL / CC BY-SA 2.1 JP |
-| Resep: Es Teler | [Es_teler_di_Bandung.jpg](https://commons.wikimedia.org/wiki/File:Es_teler_di_Bandung.jpg) | Lihat halaman berkas | Lihat halaman berkas |
-| Resep: Gado-Gado | [Gado-gado_in_Jakarta.JPG](https://commons.wikimedia.org/wiki/File:Gado-gado_in_Jakarta.JPG) | Lihat halaman berkas | Lihat halaman berkas |
-| Bahan: Bawang Merah | [Shallots-Whole.jpg](https://commons.wikimedia.org/wiki/File:Shallots-Whole.jpg) | Evan-Amos | CC BY-SA 3.0 |
-| Bahan: Bawang Bombay | [Onion_on_White.JPG](https://commons.wikimedia.org/wiki/File:Onion_on_White.JPG) | Colin | CC BY-SA (lihat halaman berkas) |
-| Bahan: Wortel | [Carrot_vegetable_on_white_background.jpg](https://commons.wikimedia.org/wiki/File:Carrot_vegetable_on_white_background.jpg) | public-domain-image.com | Domain publik |
-
-
-## AI Usage Declaration
-- **Tool:** Claude
-- **Parts assisted:** coding assistance, debugging, writing this README
-- **Main prompt example:** 
-  - based on the diagram provided, give me a dummy sql
-  - in the racik page, the keranjang should be a button that can open to a side bar when pressed, if 0 show Keranjang if >0 show Keranjang (num), for the slider in racik, make it into the blue color and sleek color
-  - make sure it is top aligned instead of bottom aligned
-  - make sure you use Regular and Bold for fonts
-  - change the eye logo on the login and sign up and make sure that its default to censoring and eye open, but when user clicks, uncensor and change to eye closed
-  - for navbar, if hovered use a floating blue button with white font and if its on the page use floating white button and blue font like the reference
-  - for placeholder food images, find some pictures online, dont use AI to generate photos
-  - if the buttons are for captions, dont make it bigger than CTA
-  - PADDINGS!
-  - make sure that even on different screen sizes, the white space and font % is the same
-- **Own work:** Recipeat logo, design, planning, use case, class case, activity case diagrams
