@@ -2,7 +2,7 @@
 <h1 align="center">Recipeat</h1>
 <p align="center">A recipe website for home cooks. Find what to cook today, cook from what's already in your kitchen (Racik), follow recipes step by step, and get recommendations that respect your taste, portion size, diet and allergies.</p>
 
-**Category:** Web · **Stack:** Flask 3 + Gunicorn · PostgreSQL 16 · Redis 7 · Vercel (Neon + Upstash)
+**Category:** Web · **Stack:** Flask 3 + Gunicorn · PostgreSQL 16 · Redis 7 
 
 ## Features
 - Sign up / log in with bcrypt-hashed passwords (no reuse of the last 10 passwords)
